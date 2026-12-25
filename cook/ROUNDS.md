@@ -67,3 +67,11 @@ User feedback, on being asked to add a card for AI Gateway: "You don't need my c
 Changes: removed the language model path and its SDK; the receptionist runs only on the site's data. Added time-of-day filters, combined class and price questions, and weekend opening lists.
 Checked: build; 22 earlier questions plus 5 new ones locally. AI Gateway usage for the past 7 days shows no rows.
 Decision: no outside AI service and no key.
+
+## Round 14 (25 Dec 2026): full website
+User feedback, in their words: "I want to call it Nova AI. Make it like a little bubble." "I want this landing page [...] to become a full, long website. Make sure: all the disciplines have their own page; more information; times; which branches; make sure the prices are up today as well; top tier animations gsap, three.js, lunem etc". "at the bottom, in the footer, we can have a WhatsApp funnel, like a sales funnel/booking."
+Changes: pages for 12 disciplines and 7 branches, plus disciplines, branches, plans, times and booking pages; Lenis smooth scroll; three.js equipment built in code; scroll-loaded barbell; page transition; five-step WhatsApp booking; Nova AI bubble with the NF logo; mobile menu.
+Prices: posts re-read today. Promo ends 26 Dec; Doble Via lists only the 6 month plan, Santos Dumont and Sur both.
+Decisions: read "lunem" as Lenis; "you can have an image" answered with a live WhatsApp preview; disciplines not confirmed at a branch say "ask".
+Bugs found by the browser check and fixed: booking had no time choices on weekends; old pages stayed on screen after navigation; wordmark hidden behind the language switch on phones; clipped long titles and headings.
+Not checked: real phones, Safari, frame rate on a real GPU, critic score.

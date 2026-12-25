@@ -3,8 +3,10 @@ import '@fontsource-variable/montserrat/wght-italic.css';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
+import 'lenis/dist/lenis.css';
 import './globals.css';
 import LangProvider from '../components/Lang';
+import Shell from '../components/Shell';
 
 export const metadata = {
   title: 'NovaFit | Gimnasios en Santa Cruz de la Sierra',
@@ -16,7 +18,7 @@ export const viewport = { themeColor: '#08080a' };
 export default function Layout({ children }) {
   return (
     <html lang="es-BO">
-      <body><LangProvider>{children}</LangProvider></body>
+      <body><LangProvider><Shell>{children}</Shell></LangProvider></body>
     </html>
   );
 }

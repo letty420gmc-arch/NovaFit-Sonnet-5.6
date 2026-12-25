@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useLang } from './Lang';
 import Icon from './Icons';
 import { localAnswer } from '../lib/receptionist';
@@ -48,24 +49,24 @@ export default function Receptionist() {
   return (
     <>
       <button ref={launcher} type="button" className={`chat-fab ${open ? 'hidden' : ''}`} onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
-        <Icon name="chat" size={24} /><span>{t('Recepción', 'Front desk')}</span>
+        <i><img src="/brand/nf.svg" alt="" /></i><span>Nova AI</span>
       </button>
       {open && (
-        <section className="chat" role="dialog" aria-label={t('Recepción NovaFit', 'NovaFit front desk')} onKeyDown={(e) => e.key === 'Escape' && close()}>
+        <section className="chat" role="dialog" aria-label="Nova AI" data-lenis-prevent onKeyDown={(e) => e.key === 'Escape' && close()}>
           <header>
             <img src="/brand/nf.svg" alt="" />
-            <div><strong>{t('Recepción NovaFit', 'NovaFit front desk')}</strong><span>{t('Asistente virtual, las 24 horas', 'Virtual assistant, 24 hours')}</span></div>
+            <div><strong>Nova AI</strong><span>{t('Asistente virtual de NovaFit', "NovaFit's virtual assistant")}</span></div>
             <button type="button" onClick={close} aria-label={t('Cerrar', 'Close')}><Icon name="close" /></button>
           </header>
           <div className="chat-log" ref={log} role="log" aria-live="polite">
-            <p className="bubble bot">{t('¡Hola! Soy la recepción virtual de NovaFit. Preguntame por precios, promos, horarios, clases o sucursales.', "Hi! I'm NovaFit's virtual front desk. Ask me about prices, promos, opening hours, classes or branches.")}</p>
+            <p className="bubble bot">{t('¡Hola! Soy Nova AI. Preguntame por precios, promos, horarios, clases o sucursales.', "Hi! I'm Nova AI. Ask me about prices, promos, opening hours, classes or branches.")}</p>
             {msgs.map((m, i) => (
               <div key={i} className={`turn-msg ${m.role === 'user' ? 'me' : 'bot'}`}>
                 <p className={`bubble ${m.role === 'user' ? 'me' : 'bot'}`}>{m.content}</p>
                 {m.actions?.length > 0 && (
                   <div className="chat-actions">
-                    {m.actions.map((a) => a.href.startsWith('#')
-                      ? <a key={a.href + a.label} href={a.href} onClick={() => setOpen(false)}>{a.label}</a>
+                    {m.actions.map((a) => a.href.startsWith('/')
+                      ? <Link key={a.href + a.label} href={a.href} onClick={() => setOpen(false)}>{a.label}</Link>
                       : <a key={a.href + a.label} href={a.href} target="_blank" rel="noreferrer">{a.label}</a>)}
                   </div>
                 )}

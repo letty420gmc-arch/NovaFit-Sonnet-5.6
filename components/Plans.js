@@ -5,7 +5,7 @@ import { useLang } from './Lang';
 import CountUp from './CountUp';
 
 const TABS = [['solo', 'Para mí', 'Just me'], ['amigos', 'Con amigos', 'With friends'], ['mega', 'Todas las sedes', 'All branches']];
-const pick = (name) => dispatchEvent(new CustomEvent('nf-plan', { detail: name }));
+const pick = (name) => { dispatchEvent(new CustomEvent('nf-plan', { detail: name })); };
 
 export default function Plans() {
   const [tab, setTab] = useState('solo');
@@ -24,7 +24,7 @@ export default function Plans() {
         <a className="promo" href="#inscribite" onClick={() => pick('Promo Navideña')} data-reveal>
           <strong>{t('Promo Navideña, hasta el 26 de diciembre', 'Christmas promo, until 26 December')}</strong>
           <span>{t('Semestral', '6 months')} <b>Bs {PROMO.semestral}</b></span>
-          <span>{t('Anual', 'Annual')} <b>Bs {PROMO.anual}</b></span>
+          <span>{t('Anual', 'Annual')} <b>Bs {PROMO.anual}</b><small>{t('Santos Dumont y Sur', 'Santos Dumont and Sur')}</small></span>
           <span className="promo-go">{t('La quiero', 'I want it')}</span>
         </a>
       )}

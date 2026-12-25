@@ -1,39 +1,21 @@
 'use client';
-import Motion from '../components/Motion';
 import Video from '../components/Video';
 import Disciplines from '../components/Disciplines';
 import Plans from '../components/Plans';
 import Schedule from '../components/Schedule';
 import Branches from '../components/Branches';
-import Join from '../components/Join';
 import Nearest from '../components/Nearest';
-import Footer from '../components/Footer';
-import Receptionist from '../components/Receptionist';
 import CountUp from '../components/CountUp';
-import { useLang, LangToggle } from '../components/Lang';
+import { useLang } from '../components/Lang';
+import LoadBar from '../components/LoadBar';
 
-const NAV = [['#disciplinas', 'Disciplinas', 'Training'], ['#planes', 'Planes', 'Pricing'], ['#horarios', 'Horarios', 'Classes'], ['#sucursales', 'Sucursales', 'Branches']];
 const BAND = [['Musculación', 'Weights'], ['CrossFit'], ['Boxeo', 'Boxing'], ['Zumba'], ['MMA'], ['Funcional', 'Functional'], ['Calistenia', 'Calisthenics'], ['Kickboxing'], ['Bailoterapia', 'Dance fitness']];
 
 export default function Page() {
   const { t } = useLang();
   return (
     <>
-      <Motion />
-      <header className="nav">
-        <a href="#inicio" className="brand" aria-label={t('NovaFit, inicio', 'NovaFit, home')}>
-          <img src="/brand/nf.svg" alt="" className="brand-nf" />
-          <img src="/brand/wordmark.svg" alt="NovaFit" className="brand-word" />
-        </a>
-        <nav aria-label={t('Secciones', 'Sections')}>{NAV.map(([h, es, en]) => <a key={h} href={h}>{t(es, en)}</a>)}</nav>
-        <div className="nav-end">
-          <LangToggle />
-          <a href="#inscribite" className="btn btn-sm">{t('Inscribite', 'Join')}</a>
-        </div>
-      </header>
-
-      <main id="inicio">
-        <section className="hero">
+        <section className="hero" id="inicio">
           <div className="hero-strips" aria-hidden="true">
             <div className="strip"><Video name="maquinas" eager /></div>
             <div className="strip"><Video name="combate" eager /></div>
@@ -47,8 +29,8 @@ export default function Page() {
             </h1>
             <p>{t('La cadena de gimnasios más grande de la zona sur de Santa Cruz. Siete sucursales para entrenar donde te quede mejor.', "The biggest gym chain in Santa Cruz's south side. Seven branches, so you can train wherever suits you.")}</p>
             <div className="actions">
-              <a href="#planes" className="btn">{t('Ver precios', 'See prices')}</a>
-              <a href="#sucursales" className="btn btn-ghost">{t('Buscar mi sucursal', 'Find my branch')}</a>
+              <a href="/planes" className="btn">{t('Ver precios', 'See prices')}</a>
+              <a href="/sucursales" className="btn btn-ghost">{t('Buscar mi sucursal', 'Find my branch')}</a>
             </div>
           </div>
           <dl className="hero-facts">
@@ -63,6 +45,7 @@ export default function Page() {
         </div>
 
         <Disciplines />
+        <LoadBar />
         <Plans />
         <Schedule />
         <Branches />
@@ -81,12 +64,7 @@ export default function Page() {
           </div>
         </section>
 
-        <Join />
         <Nearest />
-      </main>
-
-      <Footer />
-      <Receptionist />
     </>
   );
 }

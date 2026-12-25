@@ -14,7 +14,6 @@ export default function LangProvider({ children }) {
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang === 'en' ? 'en' : 'es-BO';
-    document.title = lang === 'en' ? 'NovaFit | Gyms in Santa Cruz de la Sierra' : 'NovaFit | Gimnasios en Santa Cruz de la Sierra';
   }, [lang]);
   const value = useMemo(() => ({
     lang,

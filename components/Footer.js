@@ -1,6 +1,8 @@
 'use client';
 import { useLang } from './Lang';
 import Icon from './Icons';
+import Link from 'next/link';
+import { ALL } from '../lib/disciplines';
 import { BRANCHES, SOCIALS, EMAIL } from '../lib/data';
 
 export default function Footer() {
@@ -8,12 +10,16 @@ export default function Footer() {
   return (
     <footer className="foot">
       <img src="/brand/wordmark.svg" alt="NovaFit" className="foot-word" />
+      <nav className="foot-nav" aria-label={t('Todas las páginas', 'All pages')}>
+        <div><strong>{t('Disciplinas', 'Training')}</strong>{ALL.map((d) => <Link key={d.slug} href={`/disciplinas/${d.slug}`}>{lang === 'en' ? d.nameEn : d.name}</Link>)}</div>
+        <div><strong>NovaFit</strong>{[['/', 'Inicio', 'Home'], ['/planes', 'Planes y precios', 'Plans and prices'], ['/horarios', 'Horarios', 'Class times'], ['/sucursales', 'Sucursales', 'Branches'], ['/reservar', 'Reservar', 'Book']].map(([h, es, en]) => <Link key={h} href={h}>{t(es, en)}</Link>)}</div>
+      </nav>
       <ul>
         {BRANCHES.map((b) => {
           const s = SOCIALS.find((x) => x.id === b.id) || {};
           return (
             <li key={b.id} data-reveal>
-              <strong>{b.name}</strong><span>{lang === 'en' ? b.zoneEn : b.zone}</span>
+              <strong><Link href={`/sucursales/${b.id}`}>{b.name}</Link></strong><span>{lang === 'en' ? b.zoneEn : b.zone}</span>
               <div className="social">
                 <a href={`https://wa.me/591${b.phone}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${b.name} ${b.phone}`}><Icon name="wa" /></a>
                 {s.ig && <a href={s.ig} target="_blank" rel="noreferrer" aria-label={`Instagram ${b.name}`}><Icon name="ig" /></a>}

@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import Video from './Video';
+import { ALL } from '../lib/disciplines';
 import { DISCIPLINES } from '../lib/data';
 import { useLang } from './Lang';
 
@@ -15,16 +17,20 @@ export default function Disciplines() {
       </div>
       <div className="panels" data-reveal>
         {DISCIPLINES.map((d, i) => (
-          <button key={d.id} type="button" className={`panel ${on === i ? 'on' : ''}`} aria-pressed={on === i}
-            onClick={() => setOn(i)} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}>
+          <div key={d.id} className={`panel ${on === i ? 'on' : ''}`} onClick={() => setOn(i)} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}>
             <Video name={d.video} />
+            <button type="button" className="panel-hit" aria-expanded={on === i} aria-label={lang === 'en' ? d.nameEn : d.name} onClick={() => setOn(i)} />
             <span className="panel-body">
               <span className="panel-name">{lang === 'en' ? d.nameEn : d.name}</span>
               <span className="panel-text">{lang === 'en' ? d.textEn : d.text}</span>
+              {on === i && <Link className="panel-link" href={`/disciplinas/${d.slug}`}>{t('Ver disciplina', 'See discipline')}</Link>}
             </span>
-          </button>
+          </div>
         ))}
       </div>
+      <ul className="all-disc" data-reveal>
+        {ALL.map((d) => <li key={d.slug}><Link href={`/disciplinas/${d.slug}`}>{lang === 'en' ? d.nameEn : d.name}</Link></li>)}
+      </ul>
     </section>
   );
 }

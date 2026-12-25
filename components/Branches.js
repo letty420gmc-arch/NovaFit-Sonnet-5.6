@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { BRANCHES, boliviaNow, status, mapsUrl, waUrl, embedUrl } from '../lib/data';
 import { useLang } from './Lang';
 
@@ -78,6 +79,7 @@ export default function Branches() {
             </dl>
             <div className="actions">
               <a className="btn" href={waUrl(b.phone, t(`Hola NovaFit ${b.name}, quiero información de los planes.`, `Hi NovaFit ${b.name}, I would like information about your plans.`))} target="_blank" rel="noreferrer">WhatsApp</a>
+              <Link className="btn btn-ghost" href={`/sucursales/${b.id}`}>{t('Ver sede', 'Branch page')}</Link>
               <a className="btn btn-ghost" href={mapsUrl(b)} target="_blank" rel="noreferrer">{t('Cómo llegar', 'Directions')}</a>
               {b.social && <a className="link" href={b.social} target="_blank" rel="noreferrer">{t('Ver su perfil', 'See their page')}</a>}
             </div>
