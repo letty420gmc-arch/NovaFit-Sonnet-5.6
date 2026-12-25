@@ -32,7 +32,8 @@ export default function Page() {
           </div>
           <div className="hero-copy">
             <h1>
-              <span className="line"><span>Aquí comienza</span></span>
+              <span className="line"><span>Aquí </span></span>
+              <span className="line"><span>comienza </span></span>
               <span className="line"><span className="big">el cambio</span></span>
             </h1>
             <p>La cadena de gimnasios más grande de la zona sur de Santa Cruz. Siete sucursales para entrenar donde te quede mejor.</p>

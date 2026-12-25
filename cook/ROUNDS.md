@@ -42,3 +42,10 @@ Map rings fade instead of ending in a hard edge. Not re-scored.
 Not checked: motion (stills only), real devices, Safari, color match numbers, frame rate.
 Top gaps: media grade and sharpness (phone footage), hero composition, repeated section header layout, map design, mixed button shapes.
 Stop check: bar no | floor no | stills approved no -> awaiting the owner's review.
+
+## Round 07-11
+Owner: "Keep it public".
+Hero rebuilt (three-line headline, three angled video blades), footage regraded and re-cut, one-line headings on pricing and branches, one slant for all controls, dark promo bar, map and header fixes.
+Critic (1, fresh) on round 10, eyeballed: 6.3/10 overall (round 05: 5.8). Bar of 9 NOT met.
+Round 11 (map rings, header slivers) not re-scored.
+Top gaps: soft phone footage, vertical labels over faces, annual plan below the fold, map detail.

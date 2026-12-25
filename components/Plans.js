@@ -12,7 +12,7 @@ export default function Plans() {
 
   return (
     <section className="plans" id="planes">
-      <div className="head" data-reveal>
+      <div className="head head-line" data-reveal>
         <h2>Precios <em>a la vista</em></h2>
         <p>En bolivianos. Todos los planes incluyen aparatos, cardio y una disciplina a elección.</p>
       </div>

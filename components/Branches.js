@@ -19,15 +19,15 @@ export default function Branches() {
 
   return (
     <section className="branches" id="sucursales">
-      <div className="head" data-reveal>
+      <div className="head head-line" data-reveal>
         <h2>Entrená <em>cerca de casa</em></h2>
         <p>Siete sucursales, del 3er al 8vo anillo. Tocá una en el mapa o en la lista.</p>
       </div>
       <div className="branch-grid">
         <div className="map" data-reveal>
-          <svg viewBox="-430 -110 1040 780" role="group" aria-label="Mapa esquemático de sucursales">
+          <svg viewBox="-400 -70 970 650" role="group" aria-label="Mapa esquemático de sucursales">
             <defs>
-              <radialGradient id="fade" gradientUnits="userSpaceOnUse" cx="60" cy="280" r="470"><stop offset=".55" stopColor="#fff" /><stop offset="1" stopColor="#000" /></radialGradient>
+              <radialGradient id="fade" gradientUnits="userSpaceOnUse" cx="30" cy="260" r="340"><stop offset=".62" stopColor="#fff" /><stop offset="1" stopColor="#000" /></radialGradient>
               <mask id="soft" maskUnits="userSpaceOnUse" x="-430" y="-110" width="1040" height="780"><rect x="-430" y="-110" width="1040" height="780" fill="url(#fade)" /></mask>
             </defs>
             <g mask="url(#soft)">
