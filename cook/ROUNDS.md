@@ -21,7 +21,13 @@ Best so far: round [N], `cook/stills/r[NN]/`, [commit or snapshot]
 
 ## User feedback inbox
 
-- (none yet)
+- - "Keep it public"
+- "on the homepage, you can't really see the logo fully, so make sure you fix that." Closed, round 12: monogram was cropped at the bottom; re-traced whole (stills r12 hero).
+- "I'm not seeing an AI receptionist. I need to have an AI receptionist that knows everything regarding the branches, opening hours, prices, promos, disciplines" Built, round 12. Keyless answers work; Claude answers need billing enabled (open).
+- "I would love to also have an English-to-Spanish language toggle." Closed, round 12 (stills r12 *-en).
+- "The design is pretty good. I would love to see more animations" Added, round 12; motion not judged on real devices (open).
+- "Where it says \"train near your house,\" feel free to add the Google Maps original one, and make sure you use original images." Closed, round 12: Google Maps embed; only NovaFit's own photos.
+- "On the footer, make sure you also add the social media, perhaps have a WhatsApp funnel where you can talk to your nearest branch as well." Closed, round 12.
 
 ---
 
@@ -49,3 +55,9 @@ Hero rebuilt (three-line headline, three angled video blades), footage regraded 
 Critic (1, fresh) on round 10, eyeballed: 6.3/10 overall (round 05: 5.8). Bar of 9 NOT met.
 Round 11 (map rings, header slivers) not re-scored.
 Top gaps: soft phone footage, vertical labels over faces, annual plan below the fold, map detail.
+
+## Round 12 (25 Dec 2026): user feedback
+Changes: full NF monogram (header, band, favicon); ES/EN toggle; virtual receptionist (/api/recepcion) with answers from lib/data.js and Claude when a credential works; Google Maps embed with the old sketch as a second tab; nearest-branch WhatsApp finder; footer socials; scroll and tab animations.
+Checked: build; 1440 and 390 screenshots; no sideways scroll; no console errors; 22 receptionist questions (2 wrong, fixed); language persists after reload.
+Not checked: Claude replies (AI Gateway returned 403, needs a card on the team); Safari; real phones; animation smoothness; critic score not run this round.
+Decisions: model claude-opus-5-6 at low effort; rate limit 12 per minute per IP, in memory; Google map per branch (the free embed shows one pin).
