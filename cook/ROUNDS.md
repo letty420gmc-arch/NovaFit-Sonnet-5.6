@@ -61,3 +61,9 @@ Changes: full NF monogram (header, band, favicon); ES/EN toggle; virtual recepti
 Checked: build; 1440 and 390 screenshots; no sideways scroll; no console errors; 22 receptionist questions (2 wrong, fixed); language persists after reload.
 Not checked: Claude replies (AI Gateway returned 403, needs a card on the team); Safari; real phones; animation smoothness; critic score not run this round.
 Decisions: model claude-opus-5-6 at low effort; rate limit 12 per minute per IP, in memory; Google map per branch (the free embed shows one pin).
+
+## Round 13 (25 Dec 2026): receptionist without any paid service
+User feedback, on being asked to add a card for AI Gateway: "You don't need my credit card, and you don't need anybody's credit card."
+Changes: removed the language model path and its SDK; the receptionist runs only on the site's data. Added time-of-day filters, combined class and price questions, and weekend opening lists.
+Checked: build; 22 earlier questions plus 5 new ones locally. AI Gateway usage for the past 7 days shows no rows.
+Decision: no outside AI service and no key.
