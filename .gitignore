@@ -1,0 +1,6 @@
+node_modules/
+.next/
+.vercel/
+cook/refs/
+cook/stills/
+cook/compare/
