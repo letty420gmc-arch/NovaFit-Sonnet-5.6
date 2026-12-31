@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: Los Casilleros</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:#0c0c0e}
+.head{padding:100px clamp(14px,4vw,48px) 26px}h1{font:400 clamp(3rem,9vw,9rem)/.9 Anton;text-transform:uppercase}h1 b{color:var(--y);font-weight:400}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:0 clamp(14px,4vw,48px) 80px;perspective:1600px}
+.lk{position:relative;aspect-ratio:2/3.3;background:#000;overflow:hidden;perspective:900px}
+.in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end}.in img,.in video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.in div{position:relative;background:linear-gradient(#0000,#000e 40%);padding:40px 10px 10px;font-size:12px}.in button{margin-top:8px;border:0;background:var(--y);color:var(--k);font:800 12px Mont;padding:9px;width:100%;text-transform:uppercase}
+.door{position:absolute;inset:0;width:100%;border:0;padding:0;background:linear-gradient(100deg,#ffc823,var(--y) 40%,#dba002);color:var(--k);transform-origin:0 50%;transition:transform .7s cubic-bezier(.3,.9,.3,1.1),opacity .7s;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:14px 6px}
+.vent{width:56%;height:42px;background:repeating-linear-gradient(#0009 0 5px,#0000 5px 11px)}
+.plate{align-self:center;background:var(--k);color:#fff;font:400 clamp(14px,1.7vw,24px)/1.1 Anton;text-transform:uppercase;padding:8px 6px;width:100%;overflow-wrap:anywhere}
+.knob{justify-self:end;width:12px;height:34px;background:var(--k);border-radius:6px;margin-right:4px}
+.lk.open .door{transform:rotateY(-104deg);pointer-events:none}
+.shut{position:absolute;top:6px;right:6px;z-index:3;border:0;background:var(--k);width:30px;height:30px;display:none}.lk.open .shut{display:block}
+@media(max-width:1000px){.wall{grid-template-columns:repeat(4,1fr)}}@media(max-width:640px){.wall{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<main><section class="head"><h1>Abrí tu <b>casillero</b></h1><p>Doce disciplinas. Tocá una puerta.</p></section><section class="wall" id="wall"></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+K.DISC.forEach((d,i)=>{const n=K.h(`<div class="lk"><div class="in">${d.video?`<video src="${d.video}" poster="${d.img}" muted loop playsinline preload="none"></video>`:`<img src="${d.img}" alt="">`}<div><b>${d.name}</b><br>${d.text}<button data-book="Quiero probar ${d.name}." tabindex="-1">Probar</button></div></div><button class="door" aria-label="Abrir ${d.name}" aria-expanded="false"><i class="vent"></i><span class="plate">${d.name}</span><i class="knob"></i></button><button class="shut" aria-label="Cerrar ${d.name}">×</button></div>`);
+const set=o=>{n.classList.toggle('open',o);K.$('.door',n).setAttribute('aria-expanded',o);K.$('.in button',n).tabIndex=o?0:-1;const v=K.$('video',n);v&&(o?v.play().catch(()=>{}):v.pause())};
+K.$('.door',n).onclick=()=>set(true);K.$('.shut',n).onclick=()=>set(false);K.$('#wall').append(n);
+if(i===1||i===7)setTimeout(()=>set(true),600+i*80);});
+
+</script>
+</body></html>

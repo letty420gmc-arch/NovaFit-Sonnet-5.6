@@ -75,3 +75,10 @@ Prices: posts re-read today. Promo ends 26 Dec; Doble Via lists only the 6 month
 Decisions: read "lunem" as Lenis; "you can have an image" answered with a live WhatsApp preview; disciplines not confirmed at a branch say "ask".
 Bugs found by the browser check and fixed: booking had no time choices on weekends; old pages stayed on screen after navigation; wordmark hidden behind the language switch on phones; clipped long titles and headings.
 Not checked: real phones, Safari, frame rate on a real GPU, critic score.
+
+## Round 15 (31 Dec 2026): twenty concepts and the Mockups tab
+User feedback, in their words: "I want you to give me another 20 mockups. They need to be very creative. Do not bring down the bar of quality." "gather all the mockups we've done for this specific website. I want you to upload it to our current website and have a tab called \"Mockups\" so I can see them in the near future. Upload all the mockups. I don't want to lose any of that data." "go ahead and push it to Vercel."
+Changes: 20 clickable concepts in public/mockups; /mockups gallery linked from the menu and footer; every earlier round's screenshots saved in the repository (lossless WebP, same pixels).
+Decisions: no separate mockups existed before, so "the mockups we've done" means the round screenshots. The expired Christmas promo is left off; regular published prices are used. Reference posts stay out of the public repo.
+Checked: build; all concepts at 1440 and 390 with no page errors or sideways scroll; main interaction of 13 concepts exercised; gallery links and thumbnails load.
+Not checked: real phones, Safari, frame rate, critic score.

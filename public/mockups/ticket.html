@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: El Ticket</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:#1a1a1e}
+.top .go{display:none}
+main{display:grid;grid-template-columns:1.1fr .9fr;min-height:100svh;gap:30px;padding:96px clamp(14px,4vw,56px) 80px;align-items:start}
+h1{font:900 clamp(2.6rem,6vw,5.6rem)/.92 Mont;text-transform:uppercase}h1 b{color:var(--y)}
+fieldset{border:0;padding:0;margin:28px 0 0}legend{font:800 18px Mont;margin-bottom:10px}
+.o{display:flex;flex-wrap:wrap;gap:6px}.o button{border:0;background:#2a2a31;padding:13px 16px;font:700 14px Mont}.o button[aria-pressed=true]{background:var(--y);color:var(--k)}
+.printer{position:sticky;top:20px}
+.slot{height:34px;background:#000;border-radius:8px 8px 0 0;border-bottom:8px solid var(--y);position:relative;z-index:2}
+.paper{background:#fff;color:var(--k);margin:0 18px;padding:24px 24px 34px;font:600 15px/1.5 Pop;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.paper.print{animation:pr 1s steps(16) both}@keyframes pr{from{transform:translateY(-100%)}}
+.wrap{overflow:hidden}
+.paper img{height:56px;margin:0 auto 8px;filter:brightness(0)}
+.ln{display:flex;justify-content:space-between;gap:14px;border-bottom:3px dotted #bbb;padding:8px 0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font:900 46px Mont;margin-top:14px}
+.printer .go{margin:14px 18px 0;width:calc(100% - 36px)}
+.code{height:52px;margin-top:18px;background:repeating-linear-gradient(90deg,#000 0 3px,#0000 3px 5px,#000 5px 6px,#0000 6px 11px)}
+@media(max-width:800px){main{grid-template-columns:1fr}.printer{position:static}}
+</style></head>
+<body>
+<main><section><h1>Armá tu<br><b>ticket</b></h1><p>Elegí y mirá cómo sale impreso.</p><fieldset><legend>Plan</legend><div class="o" id="p"></div></fieldset><fieldset><legend>Disciplina</legend><div class="o" id="d"></div></fieldset><fieldset><legend>Sucursal</legend><div class="o" id="s"></div></fieldset></section>
+<section class="printer" aria-live="polite"><div class="slot"></div><div class="wrap"><div class="paper" id="paper"></div></div><a class="go" id="send" target="_blank" rel="noreferrer">Enviar mi ticket por WhatsApp</a></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+const st={p:K.plan('Mensual'),d:'Musculación',s:K.BRANCHES[0]};
+function print(){const{p,d,s}=st;const el=K.$('#paper');el.innerHTML=`<img src="/brand/nf.svg" alt="NovaFit"><p style="text-align:center">${s.name}<br>${s.zone}</p><div class="ln"><span>Plan ${p.name}</span><span>${K.bs(p.price)}</span></div><div class="ln"><span>${d}</span><span>Incluida</span></div><div class="ln"><span>Aparatos y cardio</span><span>Incluidos</span></div><div class="ln"><span>Excusas</span><span>Bs 0</span></div><div class="tot"><span>Total</span><span>${K.bs(p.price)}</span></div><div class="code"></div><p style="text-align:center;margin-top:10px">Aquí comienza el cambio. La sucursal confirma precio y horario.</p>`;
+el.classList.remove('print');void el.offsetWidth;el.classList.add('print');
+K.$('#send').href=K.waUrl(s.phone,`Hola NovaFit ${s.name}. Quiero el plan ${p.name} (${K.bs(p.price)}) con ${d}. ¿Me confirman?`);}
+function opts(id,list,label,key){list.forEach(v=>{const b=K.h(`<button aria-pressed="${st[key]===v}">${label(v)}</button>`);b.onclick=()=>{st[key]=v;K.$$('button',K.$(id)).forEach(x=>x.setAttribute('aria-pressed',x===b));print()};K.$(id).append(b)})}
+opts('#p',K.PLANS.solo,p=>p.name,'p');opts('#d',K.DISC.map(d=>d.name),x=>x,'d');opts('#s',K.BRANCHES,b=>b.name,'s');print();
+
+</script>
+</body></html>

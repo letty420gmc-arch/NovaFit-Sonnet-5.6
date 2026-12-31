@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: El Tambor</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:radial-gradient(120% 80% at 50% 40%,#1d1d22,#050506 70%) fixed}
+.st{height:100svh;min-height:620px;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.cap{position:absolute;left:0;right:0;bottom:66px;text-align:center;padding:0 14px}
+h1{position:absolute;left:0;right:0;top:92px;text-align:center;font:italic 900 clamp(2rem,6vw,5rem) Mont;text-transform:uppercase;padding:0 12px}h1 b{color:var(--y)}
+.cap h2{font-size:clamp(2.4rem,7vw,5.5rem);text-transform:uppercase;color:var(--y)}
+.cap .row{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.pl{padding:70px clamp(16px,4vw,48px) 100px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pl div{background:#141418;padding:30px;border-top:8px solid var(--y)}.pl b{display:block;font:900 56px Mont}
+@media(max-width:760px){.pl{grid-template-columns:1fr}}
+</style></head>
+<body>
+<main><section class="st"><canvas id="c" aria-label="Cilindro de videos de las disciplinas"></canvas><h1>Girá y <b>elegí</b></h1><div class="cap" aria-live="polite"><h2 id="n"></h2><div class="row"><button class="go alt" id="l" aria-label="Anterior">‹</button><button class="go" id="bk">Probar</button><button class="go alt" id="r" aria-label="Siguiente">›</button></div></div></section><section class="pl" id="pl"></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+import * as THREE from './shared/three.module.js';
+K.header();
+const items=[['maquinas','Musculación'],['funcional','Funcional'],['combate','Combate'],['zumba','Zumba'],['baile','Bailoterapia'],['hierro','Fuerza']];
+const N=8,all=[...items,items[2],items[0]].slice(0,N);all[6]=['funcional','CrossFit'];all[7]=['combate','Boxeo'];
+const R=new THREE.WebGLRenderer({canvas:K.$('#c'),antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,100),drum=new THREE.Group();scene.add(drum);
+const vids={};const rad=4.6;
+all.forEach(([f],i)=>{let t=vids[f];if(!t){const v=document.createElement('video');Object.assign(v,{src:`/media/${f}.mp4`,muted:true,loop:true,playsInline:true});if(!K.still)v.play().catch(()=>{});t=vids[f]={v,tex:new THREE.VideoTexture(v)};t.tex.colorSpace=THREE.SRGBColorSpace;const img=new THREE.TextureLoader().load(`/media/${f}.webp`);img.colorSpace=THREE.SRGBColorSpace;t.img=img;t.mats=[]}
+const geo=new THREE.CylinderGeometry(rad,rad,5,24,1,true,-.34,.68);const m=new THREE.MeshBasicMaterial({map:t.img,side:THREE.DoubleSide});const mesh=new THREE.Mesh(geo,m);mesh.rotation.y=i/N*Math.PI*2;drum.add(mesh);t.mats.push(m);t.v.onplaying=()=>t.mats.forEach(m=>{m.map=t.tex;m.needsUpdate=true})});
+let a=0,target=0,drag=null;const step=Math.PI*2/N;
+const cur=()=>((Math.round(-target/step)%N)+N)%N;
+const label=()=>K.$('#n').textContent=all[cur()][1];
+const c=K.$('#c');c.onpointerdown=e=>{drag={x:e.clientX,t:target};c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag){target=drag.t+(e.clientX-drag.x)*.006;label()}};c.onpointerup=c.onpointercancel=()=>{if(drag){target=Math.round(target/step)*step;drag=null;label()}};
+K.$('#l').onclick=()=>{target+=step;label()};K.$('#r').onclick=()=>{target-=step;label()};K.$('#bk').onclick=()=>K.book(`Quiero probar ${all[cur()][1]}.`);
+function size(){const w=c.clientWidth,h=c.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=rad+(w<h?18:14);cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();label();
+let idle=performance.now();addEventListener('pointerdown',()=>idle=performance.now());
+R.setAnimationLoop(t=>{if(!K.still&&!drag&&t-idle>4500){idle=t-1500;target-=step;label()}a+=(target-a)*(K.still?1:.08);drum.rotation.y=a;R.render(scene,cam)});
+K.$('#pl').innerHTML=['Diario','Mensual','Anual'].map(n=>`<div>${n}<b>${K.bs(K.plan(n).price)}</b>${K.plan(n).note}</div>`).join('');
+
+</script>
+</body></html>

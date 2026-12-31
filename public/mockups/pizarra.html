@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: La Pizarra</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:#2a2a2e;font-family:Marker}
+.top{font-family:Pop}
+.room{padding:90px clamp(10px,3vw,40px) 80px}
+.board{background:#f7f7f4;color:#14141a;border:14px solid #b9bcc2;border-radius:6px;box-shadow:0 30px 60px #000a;padding:clamp(16px,3vw,46px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;position:relative}
+h1{font:400 clamp(2.6rem,7vw,6rem)/1 Marker;grid-column:1/-1;rotate:-1deg}h1 u{text-decoration:underline wavy var(--y);text-decoration-thickness:8px}
+h2{font:400 26px Marker;color:#0a57c2;margin-bottom:8px}h2.r{color:#c81e3a}
+ul{list-style:none;margin:0;padding:0;font-size:clamp(15px,1.5vw,20px)}li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.board li button{background:none;border:0;padding:0;font:inherit;text-align:left}.board li.sel{background:var(--y);box-shadow:0 0 0 4px var(--y)}
+.sign{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:end;border-top:5px solid #14141a;padding-top:18px}
+input{font:400 30px Marker;border:0;border-bottom:4px solid #14141a;background:none;color:#0a57c2;width:min(340px,100%);padding:4px}
+.sign .go{font-family:Mont}
+.tray{display:flex;gap:10px;justify-content:center;margin-top:8px}.tray i{width:90px;height:14px;border-radius:7px;background:#c81e3a}.tray i+i{background:#0a57c2}.tray i+i+i{background:#14141a}
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.gl figure{margin:0;background:#fff;padding:10px 10px 6px;color:#14141a;text-align:center;rotate:-2deg}.gl figure:nth-child(2){rotate:1.6deg}.gl img{width:100%;aspect-ratio:1;object-fit:cover}
+@media(max-width:820px){.board{grid-template-columns:1fr}.gl{grid-template-columns:1fr}}
+</style></head>
+<body>
+<main class="room"><section class="board"><h1>Hoy se <u>entrena</u></h1><div><h2>Mañana</h2><ul id="a"></ul></div><div><h2>Tarde y noche</h2><ul id="b"></ul></div><div><h2 class="r">Cuota</h2><ul id="c"></ul></div><form class="sign" id="f"><label>Anotá tu nombre<br><input id="n" autocomplete="given-name" maxlength="30" required></label><button class="go">Anotarme</button><span id="pick" aria-live="polite">Tocá una clase de Doble Vía.</span></form></section><div class="tray" aria-hidden="true"><i></i><i></i><i></i></div>
+<section class="gl"><figure><img src="/media/calistenia.webp" alt="Clase de calistenia">calistenia</figure><figure><img src="/media/cena.webp" alt="Cena de fin de año de NovaFit">la cena del año</figure><figure><img src="/media/equipo.webp" alt="Equipo NovaFit">el equipo</figure></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+let cls=null;
+K.SCHEDULE.doblevia.forEach(c=>{const li=K.h(`<li><button type="button">${c.name}</button><span>${c.start}</span></li>`);li.firstChild.onclick=()=>{K.$$('li.sel').forEach(x=>x.classList.remove('sel'));li.classList.add('sel');cls=c;K.$('#pick').textContent=`${c.name}, ${c.start}`};K.$(K.toMin(c.start)<720?'#a':'#b').append(li)});
+K.$('#c').innerHTML=K.PLANS.solo.map(p=>`<li><span>${p.name}</span><span>${p.price}</span></li>`).join('')+'<li><span>en bolivianos</span></li>';
+K.$('#f').onsubmit=e=>{e.preventDefault();const b=K.BRANCHES[0];open(K.waUrl(b.phone,`Hola NovaFit ${b.name}, soy ${K.$('#n').value}. ${cls?`Quiero ir a ${cls.name} a las ${cls.start}.`:'Quiero probar una clase.'}`),'_blank','noopener')};
+
+</script>
+</body></html>

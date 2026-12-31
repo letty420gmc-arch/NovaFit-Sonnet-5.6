@@ -1,0 +1,23 @@
+// slug, name, what it is (es), what it is (en)
+export const MOCKUPS = [
+  ['anillos','Los Anillos','Santa Cruz como mapa de anillos: elegí el tuyo y aparece tu sede.','Santa Cruz drawn as its ring roads: pick yours and your branch appears.'],
+  ['barra','Armá la Barra','Cada plan es una barra cargada: a más meses, más discos.','Each plan is a loaded barbell: more months, more plates.'],
+  ['marcador','El Marcador','Un tablero LED de estadio con las sedes abiertas en vivo.','A stadium LED board showing open branches live.'],
+  ['afiches','La Cartelera','Pared de afiches de calle que podés arrastrar.','A street wall of posters you can drag around.'],
+  ['pelea','La Pelea Estelar','Cartel de box: vos contra las excusas, round por round.','A fight card: you against your excuses, round by round.'],
+  ['dia','De 5 a 23','El scroll es el reloj: la luz cambia y aparecen las clases.','Scrolling is the clock: the light changes and classes appear.'],
+  ['revista','La Revista','Portada y páginas de revista deportiva.','A sports magazine cover and spreads.'],
+  ['estirar','Palabra Elástica','Tipografía que se estira y se aplasta con tu dedo.','Type that stretches and squashes under your finger.'],
+  ['linterna','Luz Apagada','El gimnasio a oscuras: alumbrá para descubrirlo.','The gym in the dark: shine a light to discover it.'],
+  ['ticket','El Ticket','Armá tu plan y mirá cómo se imprime el recibo.','Build your plan and watch the receipt print.'],
+  ['casilleros','Los Casilleros','Una pared de casilleros amarillos que se abren.','A wall of yellow lockers that swing open.'],
+  ['pizarra','La Pizarra','La pizarra del box, escrita a mano: anotá tu nombre.','The gym whiteboard, hand written: add your name.'],
+  ['cinta','La Cinta','Una pista horizontal que cuenta los metros que avanzás.','A sideways track that counts the metres you cover.'],
+  ['tambor','El Tambor','Videos en un cilindro 3D que girás con la mano.','Videos on a 3D drum you spin by hand.'],
+  ['neon','Noche de Zumba','Carteles de neón y la cartelera del baile.','Neon signs and the dance programme.'],
+  ['golpe','Pegale a la Bolsa','Juego de arcade: golpeá, medí tu fuerza y reservá.','Arcade game: punch, measure your power and book.'],
+  ['historias','Historias','Todo el gimnasio en formato de historias, tocando.','The whole gym as tap-through stories.'],
+  ['avenida','La Avenida','Las fachadas reales en una avenida de noche.','The real storefronts along a night avenue.'],
+  ['mazo','Tu Match','Deslizá cartas y descubrí tu disciplina.','Swipe cards to find your discipline.'],
+  ['galeria','Galería Blanca','La versión clara: fotos en cortes y precios enormes.','The light version: sliced photos and huge prices.'],
+];

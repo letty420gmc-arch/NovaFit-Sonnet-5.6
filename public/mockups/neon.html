@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: Noche de Zumba</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:#0a0610}
+.top .go{background:#ff2d8f;color:#fff}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:90px 14px}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.sign{position:relative}
+h1{font:400 clamp(4rem,17vw,16rem)/1 Marker;color:#fff;rotate:-5deg;text-shadow:0 0 6px #fff,0 0 18px #ff2d8f,0 0 44px #ff2d8f,0 0 90px #ff2d8f;animation:fl 4s infinite}
+.sub{font:400 clamp(1.6rem,5vw,4rem)/1.2 Bungee;color:var(--y);text-shadow:0 0 14px #fcbc09aa}
+@keyframes fl{0%,7%,9%,52%,100%{opacity:1}8%,51%{opacity:.35}}
+.eq{display:flex;gap:6px;align-items:flex-end;justify-content:center;height:70px;margin-top:26px}.eq i{width:12px;background:#ff2d8f;animation:eq .46s ease-in-out infinite alternate;height:20%}.eq i:nth-child(3n){background:var(--y);animation-duration:.62s}.eq i:nth-child(4n){animation-duration:.38s;background:#fff}
+@keyframes eq{to{height:100%}}
+.set{padding:80px clamp(14px,4vw,48px);max-width:1000px;margin:auto}
+h2{font:400 clamp(2rem,6vw,4.6rem) Bungee;margin-bottom:20px}
+.trk{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;width:100%;background:none;border:0;border-bottom:3px solid #2a1a38;padding:14px 8px;text-align:left}
+.trk:hover{background:#ff2d8f}.trk b{font:400 clamp(1.3rem,4vw,2.4rem) Bungee;color:var(--y)}.trk:hover b{color:#fff}.trk span{font:600 16px Pop}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pics video{width:100%;aspect-ratio:9/14;object-fit:cover}
+.end{text-align:center;padding:70px 14px 110px}
+@media(max-width:640px){.trk{grid-template-columns:auto 1fr}.trk span:last-child{display:none}}
+</style></head>
+<body>
+<main><section class="hero" id="hero"><div class="sign"><h1>Zumba</h1><p class="sub">Santa Cruz de noche</p><div class="eq" id="eq" aria-hidden="true"></div></div></section>
+<section class="set"><h2>El set de hoy</h2><div id="set"></div></section><section class="pics" id="pics"></section><section class="end"><h2>Te guardamos lugar</h2><button class="go" data-book="Quiero bailar: Zumba o bailoterapia." style="background:#ff2d8f;color:#fff">Voy a bailar</button></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+K.$('#hero').insertAdjacentHTML('afterbegin',K.video('zumba'));
+K.$('#eq').innerHTML=Array.from({length:22},(_,i)=>`<i style="animation-delay:${(i%7)*-.11}s"></i>`).join('');
+const L=[['doblevia','Doble Vía'],['dumont','Santos Dumont']].flatMap(([id,n])=>K.SCHEDULE[id].filter(c=>/Zumba|Bailo|Aer/.test(c.name)).map(c=>({...c,w:n}))).sort((a,b)=>K.toMin(a.start)-K.toMin(b.start));
+K.$('#set').innerHTML=L.map(c=>`<button class="trk" data-book="Quiero ir a ${c.name} a las ${c.start} en ${c.w}."><b>${c.start}</b><span>${c.name}</span><span>${c.w}</span></button>`).join('');
+K.$('#pics').innerHTML=['zumba','baile','zumba'].map(f=>K.video(f)).join('');K.$$('#pics video')[2].style.transform='scaleX(-1)';
+
+</script>
+</body></html>

@@ -12,7 +12,7 @@ export default function Footer() {
       <img src="/brand/wordmark.svg" alt="NovaFit" className="foot-word" />
       <nav className="foot-nav" aria-label={t('Todas las páginas', 'All pages')}>
         <div><strong>{t('Disciplinas', 'Training')}</strong>{ALL.map((d) => <Link key={d.slug} href={`/disciplinas/${d.slug}`}>{lang === 'en' ? d.nameEn : d.name}</Link>)}</div>
-        <div><strong>NovaFit</strong>{[['/', 'Inicio', 'Home'], ['/planes', 'Planes y precios', 'Plans and prices'], ['/horarios', 'Horarios', 'Class times'], ['/sucursales', 'Sucursales', 'Branches'], ['/reservar', 'Reservar', 'Book']].map(([h, es, en]) => <Link key={h} href={h}>{t(es, en)}</Link>)}</div>
+        <div><strong>NovaFit</strong>{[['/', 'Inicio', 'Home'], ['/planes', 'Planes y precios', 'Plans and prices'], ['/horarios', 'Horarios', 'Class times'], ['/sucursales', 'Sucursales', 'Branches'], ['/reservar', 'Reservar', 'Book'], ['/mockups', 'Mockups', 'Mockups']].map(([h, es, en]) => <Link key={h} href={h}>{t(es, en)}</Link>)}</div>
       </nav>
       <ul>
         {BRANCHES.map((b) => {

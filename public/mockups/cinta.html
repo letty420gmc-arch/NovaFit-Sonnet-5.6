@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: La Cinta</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:var(--k)}
+.run{position:sticky;top:0;height:100svh;overflow:hidden}
+.strip{display:flex;height:100%;width:max-content;will-change:transform}
+.s{width:100vw;height:100%;flex:none;position:relative;display:grid;align-items:center;padding:90px clamp(16px,6vw,90px) 150px}
+.s h2,.s h1{font:italic 900 clamp(3rem,10vw,10rem)/.88 Mont;text-transform:uppercase}
+.s.two{grid-template-columns:1fr 1fr;gap:30px}.s.two video,.s.two img{width:100%;height:60svh;object-fit:cover;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%)}
+.y{background:var(--y);color:var(--k)}.wt{background:#fff;color:var(--k)}
+.road{position:absolute;left:0;right:0;bottom:0;height:120px;background:#17171b;z-index:5}
+.road i{position:absolute;left:0;right:0;top:52px;height:14px;background:repeating-linear-gradient(90deg,#fff 0 70px,#0000 70px 140px)}
+.road output{position:absolute;right:16px;top:-58px;background:var(--k);color:var(--y);font:900 34px Mont;font-variant-numeric:tabular-nums;padding:6px 16px}
+.plans{display:flex;gap:8px;flex-wrap:wrap}.plans div{background:var(--k);color:#fff;padding:18px 22px;min-width:150px}.plans b{display:block;font:900 40px Mont;color:var(--y)}
+.track{height:600vh}
+.s.two h1{font-size:clamp(3rem,7.4vw,8rem)}
+.top .logo{background:var(--k);padding:6px 10px}
+@media(max-width:760px){.s.two{grid-template-columns:1fr;align-content:center}.s.two video,.s.two img{height:34svh}.plans div{min-width:calc(50% - 8px);padding:10px}.plans b{font-size:26px}.road{height:96px}.road i{top:40px}.s{padding-bottom:120px}}
+</style></head>
+<body>
+<div class="track" id="track"><div class="run"><div class="strip" id="strip">
+<section class="s two"><div><h1>Arrancá<br><span style="color:var(--y)">a moverte</span></h1><p style="margin-top:20px">Bajá con el dedo y avanzá por el gimnasio.</p></div><video src="/media/hierro.mp4" poster="/media/hierro.webp" muted loop autoplay playsinline></video></section>
+<section class="s two y"><h2>Hierro</h2><video src="/media/maquinas.mp4" poster="/media/maquinas.webp" muted loop autoplay playsinline></video></section>
+<section class="s two"><video src="/media/funcional.mp4" poster="/media/funcional.webp" muted loop autoplay playsinline></video><h2>En<br>grupo</h2></section>
+<section class="s two wt"><h2>Guantes</h2><img src="/media/guante.webp" alt="Golpe con guantes"></section>
+<section class="s two"><video src="/media/zumba.mp4" poster="/media/zumba.webp" muted loop autoplay playsinline></video><h2 style="color:var(--y)">Baile</h2></section>
+<section class="s y"><div><h2 style="margin-bottom:24px">La meta</h2><div class="plans" id="plans"></div><button class="go alt" data-book="Quiero empezar." style="margin-top:20px">Cruzar la meta</button></div></section>
+</div><div class="road" aria-hidden="true"><i id="dash"></i><output id="m">0 m</output></div></div></div>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+K.$('#plans').innerHTML=['Diario','Mensual','Semestral','Anual'].map(n=>`<div>${n}<b>${K.bs(K.plan(n).price)}</b></div>`).join('');
+function on(){const t=K.$('#track');const max=K.$('#strip').scrollWidth-innerWidth;const p=Math.min(1,scrollY/(t.offsetHeight-innerHeight));K.$('#strip').style.transform=`translateX(${-p*max}px)`;K.$('#dash').style.backgroundPositionX=`${-scrollY}px`;K.$('#m').textContent=Math.round(p*1000)+' m'}
+addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+
+</script>
+</body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: La Pelea Estelar</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:var(--k)}
+.vs{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;position:relative}
+.c{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:30px clamp(14px,3vw,40px) 150px}
+.c img,.c video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c.r{background:#111;align-items:center;justify-content:center;text-align:center}
+.c::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(#0000,#000e)}.c.r::after{display:none}
+.c h2{position:relative;z-index:1;font:400 clamp(3rem,9vw,9rem)/.9 Anton;text-transform:uppercase}.c.r h2{color:#4b4b52;text-decoration:line-through;text-decoration-color:var(--y);text-decoration-thickness:10px}
+.x{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;background:var(--y);color:var(--k);font:400 clamp(3rem,9vw,8rem)/1 Anton;padding:8px 26px 18px;rotate:-6deg}
+.rope{position:absolute;left:0;right:0;height:14px;z-index:2;background:var(--y);bottom:var(--b)}.rope:nth-of-type(2){background:#fff}
+h1{position:absolute;left:0;right:0;bottom:118px;z-index:4;text-align:center;font:400 clamp(1.6rem,4vw,3.4rem) Anton;text-transform:uppercase;text-shadow:0 3px 14px #000}
+.tale{padding:70px clamp(14px,4vw,48px);max-width:1000px;margin:auto}.tale h2,.rounds h2{font:400 clamp(2.4rem,6vw,5rem) Anton;text-transform:uppercase;text-align:center;margin-bottom:24px}
+.tale div{display:grid;grid-template-columns:1fr 160px 1fr;text-align:center;align-items:center;margin-top:4px}.tale span{padding:18px 8px;background:#15151a}.tale span:nth-child(2){background:var(--y);color:var(--k);font:800 13px Mont;text-transform:uppercase}
+.rounds{background:#fff;color:var(--k);padding:70px clamp(14px,4vw,48px) 100px}
+.rounds ol{list-style:none;padding:0;max-width:900px;margin:auto}.rounds li{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:4px solid var(--k);font:400 clamp(1.2rem,3vw,2rem) Anton;text-transform:uppercase}
+.rounds li:nth-child(odd){background:#f1f1f1}
+@media(max-width:640px){.tale div{grid-template-columns:1fr 100px 1fr;font-size:14px}.c{padding-bottom:200px}}
+</style></head>
+<body>
+<main><section class="vs"><div class="c" id="you"><h2>Vos</h2></div><div class="c r"><h2>Las<br>excusas</h2></div><div class="x" aria-label="contra">VS</div><h1>Esta noche se termina la pelea</h1><i class="rope" style="--b:90px"></i><i class="rope" style="--b:60px"></i><i class="rope" style="--b:30px"></i></section>
+<section class="tale"><h2>Frente a frente</h2><div id="tale"></div></section>
+<section class="rounds"><h2>Los rounds en Santos Dumont</h2><ol id="rounds"></ol><p style="text-align:center;margin-top:30px"><button class="go" data-book="Quiero probar una clase de combate.">Subir al ring</button></p></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+K.$('#you').insertAdjacentHTML('afterbegin',K.video('combate'));
+K.$('#tale').outerHTML=[['Desde las 05:00','Horario','"No tengo tiempo"'],['7 sucursales','Distancia','"Me queda lejos"'],['Desde Bs 50','Precio','"Es muy caro"'],['Con instructor','Experiencia','"No sé hacer nada"']].map(([a,b,c])=>`<div><span>${a}</span><span>${b}</span><span>${c}</span></div>`).join('');
+K.$('#rounds').innerHTML=K.SCHEDULE.dumont.filter(c=>/Box|MMA|Kick/.test(c.name)).map(c=>`<li><span>${c.name}</span><span>${c.start}</span></li>`).join('');
+if(!K.still){K.$('.x').animate([{scale:4,opacity:0},{scale:1,opacity:1}],{duration:500,delay:300,fill:'backwards',easing:'cubic-bezier(.3,1.4,.4,1)'});}
+
+</script>
+</body></html>

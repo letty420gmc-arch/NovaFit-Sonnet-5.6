@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: Galería Blanca</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:#fff;color:var(--k)}
+.top .logo img{filter:brightness(0)}.top .go{background:var(--k);color:#fff}
+.hero{min-height:100svh;padding:96px clamp(14px,4vw,56px) 60px;display:grid;grid-template-rows:auto 1fr;gap:20px}
+h1{font:900 clamp(3rem,11.4vw,12rem)/1 Mont;letter-spacing:-.045em;text-transform:uppercase}h1 mark{background:linear-gradient(#0000 12%,var(--y) 12% 94%,#0000 94%);padding:0 .08em}
+.slices{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;min-height:320px}.slices i{display:block;background-size:auto 112%;background-position:center;min-height:0}
+.price{padding:40px clamp(14px,4vw,56px)}
+.price article{display:grid;grid-template-columns:1fr auto;align-items:end;border-top:8px solid var(--k);padding:18px 0 40px;gap:14px}
+.price h2{font-size:clamp(1.4rem,3vw,2.6rem);text-transform:uppercase}.price b{font:900 clamp(5rem,20vw,19rem)/.78 Mont;letter-spacing:-.06em}.price article:hover b{color:var(--y)}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:6px;padding:0 clamp(14px,4vw,56px)}.two img{width:100%;height:100%;object-fit:cover;max-height:80vh}
+.end{padding:90px clamp(14px,4vw,56px) 110px}.end h2{font-size:clamp(2.4rem,8vw,8rem);letter-spacing:-.04em;text-transform:uppercase;margin-bottom:24px}.end .go{background:var(--k);color:#fff}
+@media(max-width:700px){.two{grid-template-columns:1fr}.price article{grid-template-columns:1fr}.slices{gap:3px}}
+</style></head>
+<body>
+<main><section class="hero"><h1>Entrená<br><mark>en serio</mark></h1><div class="slices" id="sl" role="img" aria-label="Equipo de NovaFit"></div></section><section class="price" id="price"></section><section class="two"><img src="/media/sede-dumont.webp" alt="Sucursal Santos Dumont"><img src="/media/pink.webp" alt="Alumna de NovaFit junto a las máquinas"></section><section class="end"><h2>Siete sucursales.<br>Una para vos.</h2><button class="go" data-book>Elegir la mía</button></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+const sl=K.$('#sl');for(let i=0;i<7;i++)sl.append(document.createElement('i'));
+function fit(){const W=sl.clientWidth,H=sl.clientHeight,iw=1108,ih=1161,s=Math.max(W/iw,H/ih);K.$$('i',sl).forEach(e=>{e.style.backgroundImage='url(/media/equipo.webp)';e.style.backgroundSize=`${iw*s}px ${ih*s}px`;e.style.backgroundPosition=`${(W-iw*s)/2-e.offsetLeft+sl.offsetLeft}px ${(H-ih*s)*.25}px`})}
+addEventListener('resize',fit);fit();
+if(!K.still)K.$$('i',sl).forEach((e,i)=>e.animate([{transform:`translateY(${i%2?'-':''}60vh)`},{transform:'none'}],{duration:1100,delay:i*80,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+K.$('#price').innerHTML=[['Diario','Un ingreso'],['Mensual','Aparatos, cardio y una disciplina'],['Anual','Bs 183 al mes']].map(([n,t])=>`<article><div><h2>${n}</h2><p>${t}. En bolivianos.</p></div><b>${K.plan(n).price}</b></article>`).join('');
+
+</script>
+</body></html>

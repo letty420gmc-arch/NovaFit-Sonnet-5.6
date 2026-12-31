@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: La Avenida</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:linear-gradient(#0b1030,#2a1a3a 40%,#0a0a0c 75%) fixed}
+.hd{padding:110px clamp(16px,4vw,48px) 30px;text-align:center}h1{font:400 clamp(3rem,10vw,9rem)/.9 Anton;text-transform:uppercase}h1 b{color:var(--y);font-weight:400}
+.st{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;align-items:flex-end;padding-top:20px;scrollbar-color:var(--y) #000;cursor:grab}
+.b{flex:none;width:min(560px,86vw);scroll-snap-align:center;border-inline:10px solid #000;background:#111114;display:flex;flex-direction:column}
+.roof{background:var(--k);border-bottom:8px solid var(--y);padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.roof h2{font-size:clamp(1.2rem,3vw,2rem);text-transform:uppercase;font-style:italic}
+.led{font:800 12px Mont;padding:8px 10px;background:#333;white-space:nowrap}.led.on{background:var(--y);color:var(--k)}
+.front{aspect-ratio:3/2;position:relative;overflow:hidden}.front img{width:100%;height:100%;object-fit:cover}
+.front.none{display:grid;place-items:center;background:repeating-linear-gradient(90deg,#17171b 0 46px,#202026 46px 50px)}.front.none img{width:40%;height:auto;object-fit:contain}
+.door{padding:16px;min-height:170px}.door a{margin:12px 8px 0 0;min-height:44px}
+.road{height:130px;background:#141416;border-top:14px solid #4a4a50;position:relative;overflow:hidden}
+.road::before{content:'';position:absolute;left:0;right:0;top:56px;height:10px;background:repeating-linear-gradient(90deg,var(--y) 0 60px,#0000 60px 110px);background-position:var(--o,0) 0}
+.nav{display:flex;justify-content:center;gap:10px;padding:16px 16px 90px}
+</style></head>
+<body>
+<main><section class="hd"><h1>Nuestra <b>avenida</b></h1><p>Caminá por las siete sucursales. Deslizá hacia el costado.</p></section><section class="st" id="st" tabindex="0" aria-label="Sucursales"></section><div class="road" id="road" aria-hidden="true"></div><div class="nav"><button class="go alt" id="l">Anterior</button><button class="go" id="r">Siguiente</button></div></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+const H={doblevia:390,dumont:420,sur:450};
+K.$('#st').innerHTML=K.BRANCHES.map(b=>{const s=K.state(b);return`<article class="b"><div class="roof"><h2>${b.name}</h2><span class="led ${s.open?'on':''}">${s.label}</span></div>${b.photo&&!['plan3000','moscu'].includes(b.id)?`<div class="front"><img src="${b.photo}" alt="Fachada de ${b.name}"></div>`:`<div class="front none"><img src="/brand/nf.svg" alt=""></div>`}<div class="door"><p>${b.address}</p><a class="go" target="_blank" rel="noreferrer" href="${K.waUrl(b.phone,'Hola NovaFit '+b.name+'. Quiero entrenar.')}">WhatsApp</a><a class="go alt" target="_blank" rel="noreferrer" href="${K.mapsUrl(b)}">Mapa</a></div></article>`}).join('');
+const st=K.$('#st');st.onscroll=()=>K.$('#road').style.setProperty('--o',-st.scrollLeft*1.6+'px');
+const by=d=>st.scrollBy({left:d*Math.min(580,innerWidth*.88),behavior:'smooth'});K.$('#l').onclick=()=>by(-1);K.$('#r').onclick=()=>by(1);
+
+</script>
+</body></html>

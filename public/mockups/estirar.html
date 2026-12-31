@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: Palabra Elástica</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:var(--y);color:var(--k)}
+.top .logo img{filter:brightness(0)}.top .go{background:var(--k);color:var(--y)}
+.hero{height:100svh;min-height:600px;display:grid;grid-template-rows:repeat(3,1fr);padding:80px 12px 74px;touch-action:pan-y}
+.w{display:flex;justify-content:space-between;align-items:stretch;min-height:0;container-type:size}
+.w span{display:block;font-family:Archivo;font-size:118cqh;line-height:.86;text-transform:uppercase;font-weight:var(--g,700);font-stretch:var(--s,62%);transition:font-weight .15s,font-stretch .15s}
+.band{background:var(--k);color:#fff;padding:60px 0;overflow:hidden}
+.mv{display:flex;white-space:nowrap;width:max-content;font:900 clamp(3rem,10vw,10rem)/1.05 Archivo;font-stretch:125%;text-transform:uppercase}
+.mv b{color:var(--y);padding:0 .3em}
+.list{padding:70px 12px 100px}.list button{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-bottom:5px solid var(--k);color:var(--k);text-align:left;padding:6px 4px;font:700 clamp(2.2rem,8vw,7rem)/1.05 Archivo;font-stretch:62%;text-transform:uppercase;transition:font-stretch .35s,font-weight .35s,background .2s,color .2s}
+.list button:hover,.list button:focus-visible{font-stretch:125%;font-weight:900;background:var(--k);color:var(--y)}
+.list small{font:600 14px Pop;text-transform:none;max-width:18ch;text-align:right}
+@media(max-width:640px){.list small{display:none}.w span{font-size:min(96cqh,30vw)}}
+</style></head>
+<body>
+<main><section class="hero" id="hero" aria-label="Sudá, pesá, cambiá"></section><section class="band" aria-hidden="true"><div class="mv" id="a"></div><div class="mv" id="b"></div></section><section class="list" id="list"></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+['Sudá','Pegá','Cambiá'].forEach(w=>K.$('#hero').append(K.h(`<div class="w">${[...w].map(c=>`<span>${c}</span>`).join('')}</div>`)));
+const L=K.$$('.w span');
+function wave(x,y){L.forEach(l=>{const r=l.getBoundingClientRect();const d=Math.hypot(x-r.left-r.width/2,(y-r.top-r.height/2)*.7);const k=Math.max(0,1-d/(innerWidth*.34));l.style.setProperty('--s',(62+k*63)+'%');l.style.setProperty('--g',Math.round(600+k*300))})}
+let live=0;addEventListener('pointermove',e=>{live=performance.now();wave(e.clientX,e.clientY)});
+const loop=t=>{if(t-live>2200)wave(innerWidth*(.5+.45*Math.sin(t/900)),innerHeight*(.5+.3*Math.cos(t/1300)));requestAnimationFrame(loop)};if(!K.still)requestAnimationFrame(loop);
+const row=a=>`${a.map(t=>`<span>${t}</span><b>/</b>`).join('')}`.repeat(3);
+K.$('#a').innerHTML=row(['Funcional','CrossFit','Calistenia','Boxeo']);K.$('#b').innerHTML=row(['Zumba','MMA','Kickboxing','Hyrox']);
+addEventListener('scroll',()=>{K.$('#a').style.transform=`translateX(${-scrollY*.6}px)`;K.$('#b').style.transform=`translateX(${-1400+scrollY*.6}px)`},{passive:true});K.$('#b').style.transform='translateX(-1400px)';
+K.DISC.forEach(d=>K.$('#list').append(K.h(`<button data-book="Quiero probar ${d.name}.">${d.name}<small>${d.text}</small></button>`)));
+
+</script>
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: Armá la Barra</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:var(--y);color:var(--k)}
+.top .logo img{filter:brightness(0)}.top .go{background:var(--k);color:var(--y)}
+.stage{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:96px clamp(14px,4vw,48px) 70px;gap:20px}
+h1{font:900 clamp(2.6rem,9vw,9rem)/.86 Anton,sans-serif;text-transform:uppercase;font-weight:400}
+.rig{display:flex;align-items:center;justify-content:center;height:clamp(220px,40vh,380px);position:relative;touch-action:pan-y}
+.bar{position:absolute;left:2%;right:2%;height:16px;background:linear-gradient(#fff,#888 50%,#ddd);}
+.hub{position:relative;z-index:2;background:var(--k);color:var(--y);text-align:center;padding:16px clamp(10px,3vw,40px);min-width:min(300px,44vw)}
+.hub b{display:block;font:400 clamp(2.6rem,7vw,6rem)/1 Anton}
+.side{position:relative;z-index:1;display:flex;align-items:center;gap:3px;flex:1;height:100%}.side.l{flex-direction:row-reverse}
+.p{width:clamp(14px,2.6vw,38px);background:var(--k);border-radius:8px;box-shadow:inset -6px 0 0 #ffffff1c;animation:in .55s cubic-bezier(.2,1.5,.4,1) both}
+.side.r .p{--d:80px}.side.l .p{--d:-80px}
+@keyframes in{from{transform:translateX(var(--d));opacity:0}}
+.pick{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.pick button{border:0;background:#0000001a;padding:16px 18px;font:800 14px Mont;text-transform:uppercase}.pick button[aria-pressed=true]{background:var(--k);color:var(--y)}
+.pick+.go{justify-self:center;background:var(--k);color:var(--y);margin-top:6px}
+.films{display:grid;grid-template-columns:repeat(4,1fr);background:var(--k)}
+.films figure{margin:0;position:relative;aspect-ratio:9/15;overflow:hidden}.films video{width:100%;height:100%;object-fit:cover}
+.films figcaption{position:absolute;left:0;bottom:0;background:var(--y);padding:10px 16px;font:900 clamp(14px,2vw,24px) Mont;text-transform:uppercase}
+@media(max-width:700px){.films{grid-template-columns:1fr 1fr}.hub{min-width:150px;padding:12px 8px}}
+</style></head>
+<body>
+<main><section class="stage"><h1>¿Cuánto tiempo<br>vas a cargar?</h1><div class="rig"><div class="bar"></div><div class="side l"></div><div class="hub" aria-live="polite"><span id="nm"></span><b id="pr"></b><span id="nt"></span></div><div class="side r"></div></div><div style="display:grid;gap:12px"><div class="pick"></div><button class="go" id="bk">Quiero este plan</button></div></section>
+<section class="films" id="films"></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+const sizes={Diario:[30],Semanal:[42],Quincenal:[52,40],Mensual:[70,52],Trimestral:[86,70,52],Semestral:[96,86,70,52],Anual:[100,96,86,70,52,40]};
+let cur;
+function set(p){cur=p;K.$('#nm').textContent=p.name;K.$('#pr').textContent=K.bs(p.price);K.$('#nt').textContent=p.note;
+K.$$('.side').forEach(s=>s.innerHTML=sizes[p.name].map((h,i)=>`<i class="p" style="height:${h}%;animation-delay:${i*.07}s"></i>`).join(''));
+K.$$('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===p.name));}
+K.PLANS.solo.forEach(p=>{const b=K.h(`<button>${p.name}</button>`);b.onclick=()=>set(p);K.$('.pick').append(b)});
+set(K.plan('Mensual'));
+K.$('#bk').onclick=()=>K.book(`Me interesa el plan ${cur.name} (${K.bs(cur.price)}).`);
+K.$('#films').innerHTML=[['maquinas','Aparatos'],['funcional','Funcional'],['combate','Combate'],['zumba','Zumba']].map(([f,n])=>`<figure>${K.video(f)}<figcaption>${n}</figcaption></figure>`).join('');
+
+</script>
+</body></html>

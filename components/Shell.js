@@ -20,7 +20,7 @@ export default function Shell({ children }) {
       {moved && <div key={`curtain ${path}`} className="curtain" aria-hidden="true"><img src="/brand/nf.svg" alt="" /></div>}
       <main key={path}>
         {children}
-        {path !== '/reservar' && <Booking />}
+        {path !== '/reservar' && path !== '/mockups' && <Booking />}
       </main>
       <Footer />
       <Motion key={`motion ${path}`} />

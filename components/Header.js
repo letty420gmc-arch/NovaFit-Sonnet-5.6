@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLang, LangToggle } from './Lang';
 
-const NAV = [['/disciplinas', 'Disciplinas', 'Training'], ['/planes', 'Planes', 'Pricing'], ['/horarios', 'Horarios', 'Classes'], ['/sucursales', 'Sucursales', 'Branches']];
+const NAV = [['/disciplinas', 'Disciplinas', 'Training'], ['/planes', 'Planes', 'Pricing'], ['/horarios', 'Horarios', 'Classes'], ['/sucursales', 'Sucursales', 'Branches'], ['/mockups', 'Mockups', 'Mockups']];
 
 export default function Header() {
   const { t } = useLang();

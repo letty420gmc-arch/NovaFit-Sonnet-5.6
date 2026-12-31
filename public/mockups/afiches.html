@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: La Cartelera</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:#141414}
+.wall{position:relative;height:max(100svh,1220px);overflow:hidden;background:repeating-linear-gradient(0deg,#0000 0 58px,#0006 58px 61px),repeating-linear-gradient(90deg,#1d1d1d 0 130px,#191919 130px 133px)}
+.a{position:absolute;width:var(--w);left:var(--x);top:var(--t);rotate:var(--r);background:var(--y);color:var(--k);padding:14px;box-shadow:0 18px 30px #000a;cursor:grab;touch-action:none;user-select:none;clip-path:polygon(0 1%,48% 0,100% .6%,99% 99%,55% 100%,1% 99.2%)}
+.a:active{cursor:grabbing}.a img,.a video{width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none}
+.a h2{font:400 clamp(1.8rem,calc(var(--w)/6.4),4.6rem)/.95 Anton;text-transform:uppercase;margin-top:8px}
+.a.wh{background:#fff}.a.bk{background:var(--k);color:#fff}.a.bk h2{color:var(--y)}
+.a p{font:600 14px/1.35 Pop}
+.tape{position:absolute;width:90px;height:26px;background:#ffffff59;top:-8px;left:calc(50% - 45px);rotate:-3deg}
+.foot{background:var(--y);color:var(--k);text-align:center;padding:60px 16px 90px}.foot h2{font:400 clamp(3rem,12vw,11rem)/.9 Anton;text-transform:uppercase}.foot .go{background:var(--k);color:var(--y);margin-top:20px}
+@media(max-width:700px){.wall{height:2500px}.a{width:min(82vw,330px)!important;left:var(--mx)!important;top:var(--mt)!important}}
+</style></head>
+<body>
+<main><section class="wall" id="wall"><h1 style="position:absolute;clip-path:inset(50%)">NovaFit: aquí comienza el cambio</h1></section><section class="foot"><h2>Pegate<br>a NovaFit</h2><button class="go" data-book>Escribir por WhatsApp</button></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+const P=[ // x, y, width, tilt, phone x, phone y, colour, content
+['4%','100px','360px',-3,'6vw','90px','', `<img src="/media/guante.webp" alt="Boxeo en NovaFit"><h2>Pegá con todo</h2>`],
+['32%','120px','400px',2,'8vw','640px','bk', `<h2 style="font-size:clamp(3.4rem,7vw,7rem)">Aquí comienza el cambio</h2><p>Siete sucursales en la zona sur de Santa Cruz.</p>`],
+['68%','90px','290px',4,'7vw','1040px','wh', `<video src="/media/zumba.mp4" poster="/media/zumba.webp" muted loop autoplay playsinline></video><h2>Zumba</h2><p>Luces y música fuerte.</p>`],
+['72%','780px','290px',-4,'9vw','1640px','', `<h2>Pase diario</h2><h2 style="font-size:6.5rem">Bs 50</h2><p>Un ingreso, sin vueltas.</p>`],
+['8%','800px','330px',3,'8vw','1940px','wh', `<h2>Mensual Bs 290</h2><p>Aparatos, cardio y una disciplina a elección.</p>`],
+['41%','690px','350px',-2,'6vw','2150px','', `<img src="/media/equipo.webp" alt="El equipo NovaFit" style="aspect-ratio:1"><h2>La familia</h2>`],
+];
+let z=1;
+P.forEach(([x,t,w,r,mx,mt,c,html])=>{const a=K.h(`<article class="a ${c}" style="--x:${x};--t:${t};--w:${w};--r:${r}deg;--mx:${mx};--mt:${mt}"><i class="tape"></i>${html}</article>`);K.$('#wall').append(a);
+let sx,sy,dx=0,dy=0,d=false;a.onpointerdown=e=>{if(e.pointerType==='touch')return;d=true;sx=e.clientX-dx;sy=e.clientY-dy;a.style.zIndex=++z;a.setPointerCapture(e.pointerId)};a.onpointermove=e=>{if(!d)return;dx=e.clientX-sx;dy=e.clientY-sy;a.style.translate=`${dx}px ${dy}px`};a.onpointerup=()=>d=false;a.style.touchAction='pan-y';});
+if(!K.still)K.$$('.a').forEach((a,i)=>a.animate([{transform:'scale(1.25) rotate(8deg)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:i*130,fill:'backwards',easing:'cubic-bezier(.2,1.4,.4,1)'}));
+
+</script>
+</body></html>

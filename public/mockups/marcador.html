@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: El Marcador</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:#050506}
+.board{min-height:100svh;padding:92px clamp(12px,3vw,40px) 70px;display:grid;gap:14px;align-content:center}
+canvas#led{width:100%;height:auto;background:#0d0d10;border:10px solid #1b1b20}
+.tbl{border:10px solid #1b1b20;background:#0d0d10}
+.tbl a{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:10px 18px;text-decoration:none;border-bottom:3px solid #050506}
+.tbl b{font:900 clamp(1.1rem,2.6vw,2.2rem)/1.1 Stencil;text-transform:uppercase;letter-spacing:.02em}
+.flip{display:flex;gap:3px}.flip i{font:900 clamp(1rem,2.2vw,1.8rem)/1 Stencil;font-style:normal;background:#1f1f25;color:var(--y);width:.78em;text-align:center;padding:.18em 0;animation:f .5s both}
+@keyframes f{from{transform:rotateX(90deg)}}
+.on{color:var(--y);font-weight:600}.off{color:#8b8b93}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 clamp(12px,3vw,40px) 90px}
+.score div{border:10px solid #1b1b20;background:#0d0d10;text-align:center;padding:20px 8px}.score b{display:block;font:900 clamp(3rem,10vw,9rem)/1 Stencil;color:var(--y)}
+@media(max-width:640px){.tbl a{grid-template-columns:1fr auto;gap:8px}.tbl .st{grid-column:1/-1}.score{grid-template-columns:1fr}}
+</style></head>
+<body>
+<main><section class="board"><h1 style="position:absolute;clip-path:inset(50%)">NovaFit, sucursales abiertas ahora</h1><canvas id="led" width="1200" height="240" aria-hidden="true"></canvas><div class="tbl" id="tbl"></div></section><section class="score" id="score"></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+const c=K.$('#led'),x=c.getContext('2d');
+const off=document.createElement('canvas');off.height=24;const o=off.getContext('2d');
+const open=K.BRANCHES.filter(b=>K.state(b).open);
+const msg=(open.length?`${open.length} SUCURSALES ABIERTAS AHORA`:'MAÑANA SEGUIMOS')+'   AQUÍ COMIENZA EL CAMBIO   PASE DIARIO BS 50   ';
+o.font='900 22px Stencil';off.width=Math.ceil(o.measureText(msg).width)+4;
+function draw(){o.font='900 22px Stencil';o.clearRect(0,0,off.width,24);o.fillStyle='#fff';o.textBaseline='middle';o.fillText(msg,0,13);return o.getImageData(0,0,off.width,24).data}
+let px,s=0,last=0;
+function tick(t){if(t-last>55){last=t;s=(s+1)%off.width;x.clearRect(0,0,1200,240);for(let i=0;i<120;i++)for(let j=0;j<24;j++){const k=((i+s)%off.width+j*off.width)*4+3;x.fillStyle=px[k]>110?'#FCBC09':'#1a1a1f';x.fillRect(i*10+1,j*10+1,8,8)}}if(!K.still)requestAnimationFrame(tick)}
+document.fonts.load('900 22px Stencil').then(()=>{off.width=Math.ceil((o.font='900 22px Stencil',o.measureText(msg).width))+4;px=draw();if(K.still){s=off.width-10;last=-99}tick(100)});
+const flip=t=>`<span class="flip" aria-label="${t}">${[...t].map((ch,i)=>`<i style="animation-delay:${i*.05}s">${ch}</i>`).join('')}</span>`;
+K.$('#tbl').innerHTML=K.BRANCHES.map(b=>{const s=K.state(b),n=K.boliviaNow(),r=b.hours[n.day];const md=({'12-31':['05:00','16:00'],'01-01':['09:00','14:00']})[n.md]||r;return`<a target="_blank" rel="noreferrer" href="${K.waUrl(b.phone,'Hola NovaFit '+b.name+'.')}"><b>${b.name}</b>${md?flip(md[0])+'':'<span></span>'}<span class="st ${s.open?'on':'off'}">${s.label}</span></a>`}).join('');
+K.$('#score').innerHTML=[['Diario','Un ingreso'],['Mensual','Aparatos, cardio y una disciplina'],['Anual','Bs 183 al mes']].map(([n,t])=>`<div>${n}<b>${K.plan(n).price}</b>Bolivianos. ${t}</div>`).join('');
+
+</script>
+</body></html>

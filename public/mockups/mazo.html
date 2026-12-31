@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: Tu Match</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:var(--y);color:var(--k)}
+.top .logo img{filter:brightness(0)}.top .go{background:var(--k);color:var(--y)}
+main{min-height:100svh;display:grid;justify-items:center;align-content:center;gap:16px;padding:86px 14px 80px}
+h1{font:900 clamp(2rem,6vw,4.4rem)/.95 Mont;text-transform:uppercase;text-align:center}
+.deck{position:relative;width:min(380px,90vw);height:min(560px,62svh)}
+.c{position:absolute;inset:0;background:var(--k);color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px #0005;touch-action:none;cursor:grab;display:flex;align-items:flex-end;user-select:none}
+.c img,.c video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.c div{position:relative;width:100%;padding:60px 20px 20px;background:linear-gradient(#0000,#000e 50%)}.c h2{font-size:34px;text-transform:uppercase;font-style:italic}
+.stamp{position:absolute;top:30px;font:900 34px Mont;border:6px solid;padding:4px 14px;opacity:0;z-index:2}.stamp.y{left:20px;color:var(--y);rotate:-14deg}.stamp.n{right:20px;color:#fff;rotate:14deg}
+.ctl{display:flex;gap:12px}.ctl button{min-width:130px}
+.res{text-align:center;display:grid;gap:14px;justify-items:center;align-content:center;height:100%;background:var(--k);color:#fff;border-radius:22px;padding:24px}.res h2{font-size:44px;color:var(--y);text-transform:uppercase}
+</style></head>
+<body>
+<main><h1>Encontrá tu match</h1><div class="deck" id="deck"></div><div class="ctl" id="ctl"><button class="go alt" id="no">Paso</button><button class="go" id="si" style="background:var(--k);color:var(--y)">Me va</button></div><p>Deslizá a la derecha si te gusta.</p></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+const all=K.DISC.filter(d=>['Musculación','CrossFit','Calistenia','Boxeo','Zumba','Bailoterapia','Hyrox'].includes(d.name));
+let likes=[],i=0,busy=false;
+function build(){likes=[];i=0;K.$('#ctl').hidden=false;K.$('#deck').innerHTML='';[...all].reverse().forEach(d=>{const c=K.h(`<article class="c" data-n="${d.name}">${d.video?`<video src="${d.video}" poster="${d.img}" muted loop autoplay playsinline preload="metadata"></video>`:`<img src="${d.img}" alt="">`}<b class="stamp y">ME VA</b><b class="stamp n">PASO</b><div><h2>${d.name}</h2><p>${d.text}</p></div></article>`);K.$('#deck').append(c);drag(c)})}
+const top=()=>K.$$('.c').pop();
+function move(c,x){c.style.transform=`translateX(${x}px) rotate(${x/18}deg)`;K.$('.stamp.y',c).style.opacity=Math.max(0,x/90);K.$('.stamp.n',c).style.opacity=Math.max(0,-x/90)}
+function vote(yes){const c=top();if(!c||busy)return;busy=true;if(yes)likes.push(c.dataset.n);c.style.transition='transform .4s,opacity .4s';move(c,yes?520:-520);c.style.opacity=0;setTimeout(()=>{c.remove();busy=false;if(!top())end()},380)}
+function drag(c){let x0=null,dx=0;c.onpointerdown=e=>{x0=e.clientX;c.style.transition='';c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(x0!==null){dx=e.clientX-x0;move(c,dx)}};c.onpointerup=c.onpointercancel=()=>{x0=null;if(Math.abs(dx)>90)vote(dx>0);else{c.style.transition='transform .3s';move(c,0)}dx=0}}
+function end(){K.$('#ctl').hidden=true;const m=likes[0]||'Musculación';K.$('#deck').innerHTML=`<div class="res"><p>Tu match es</p><h2>${m}</h2><p>${likes.length>1?'También te va: '+likes.slice(1).join(', '):'Con el plan mensual de Bs 290.'}</p><button class="go" data-book="Mi match es ${m}. Quiero probar.">Reservar mi clase</button><button class="go alt" id="again">Empezar de nuevo</button></div>`;K.$('#again').onclick=build}
+K.$('#si').onclick=()=>vote(true);K.$('#no').onclick=()=>vote(false);build();
+
+</script>
+</body></html>

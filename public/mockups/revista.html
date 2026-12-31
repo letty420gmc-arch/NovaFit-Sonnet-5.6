@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFit: La Revista</title><meta name="robots" content="noindex"><link rel="icon" href="/brand/nf.svg"><link rel="stylesheet" href="shared/kit.css">
+<style>
+body{background:#fff;color:var(--k)}
+.top{color:#fff}.top .logo{display:none}.top{justify-content:flex-end}
+.cover{position:relative;height:max(100svh,640px);overflow:hidden;background:var(--k);color:#fff}
+.cover>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.mast{position:absolute;top:58px;left:0;right:0;text-align:center;font:900 19.4vw/.8 Archivo;font-stretch:62%;text-transform:uppercase;color:var(--y);letter-spacing:-.01em;white-space:nowrap}
+.lines{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;padding:30px clamp(16px,4vw,48px) 80px;background:linear-gradient(#0000,#000d 45%);align-items:end}
+.lines h1{font:900 clamp(2.6rem,7vw,7rem)/.88 Archivo;font-stretch:75%;text-transform:uppercase}
+.lines ul{list-style:none;padding:0;margin:0;text-align:right;font:800 clamp(1rem,2vw,1.6rem)/1.15 Archivo}.lines li{margin-top:16px}.lines li b{display:block;color:var(--y);font-size:1.6em}
+.spread{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.spread img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.txt{padding:clamp(24px,5vw,80px);align-self:center}.txt h2{font:900 clamp(3rem,7vw,7rem)/.86 Archivo;font-stretch:70%;text-transform:uppercase;margin-bottom:20px}
+.txt .cols{columns:2 220px;gap:28px}
+.quote{background:var(--y);padding:90px clamp(16px,6vw,100px);font:italic 900 clamp(2.4rem,7vw,7rem)/.92 Archivo;font-stretch:80%;text-transform:uppercase}
+.tbl{width:100%;border-collapse:collapse;font:700 18px Archivo}.tbl td{padding:12px 0;border-bottom:3px solid var(--k)}.tbl td:last-child{text-align:right;font:900 30px Archivo;font-stretch:70%}
+@media(max-width:760px){.spread,.lines{grid-template-columns:1fr}.lines ul{text-align:left;display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.mast{top:80px}}
+</style></head>
+<body>
+<main><section class="cover" id="cover"><div class="mast" aria-hidden="true">NovaFit</div><div class="lines"><h1>El año en que sí empezaste</h1><ul><li><b>Bs 290</b>el mes completo</li><li><b>MMA y boxeo</b>cómo dar el primer golpe</li><li><b>05:00</b>abrimos antes que tu excusa</li></ul></div></section>
+<section class="spread"><img src="/media/equipo.webp" alt="Equipo de NovaFit posando frente a los casilleros"><div class="txt"><h2>La casa amarilla y negra</h2><div class="cols"><p>NovaFit es la cadena de gimnasios más grande de la zona sur de Santa Cruz. Siete sucursales, con aparatos, cardio y clases en grupo.</p><p>Hay CrossFit desde temprano, calistenia sobre piso firme, guantes por la tarde y baile cuando cae la noche.</p></div></div></section>
+<blockquote class="quote" style="margin:0">Aquí comienza el cambio.</blockquote>
+<section class="spread"><div class="txt"><h2>Lo que cuesta</h2><table class="tbl" id="tbl"></table><p style="margin-top:26px"><button class="go" data-book="Quiero inscribirme.">Suscribirme al gimnasio</button></p></div><img src="/media/guante.webp" alt="Alumna lanzando un golpe con guantes rosados"></section></main>
+<script type="module">
+import * as K from "./shared/kit.js";
+K.header();
+K.$('#cover').insertAdjacentHTML('afterbegin',K.video('maquinas'));
+K.$('#tbl').innerHTML=K.PLANS.solo.map(p=>`<tr><td>${p.name}</td><td>${K.bs(p.price)}</td></tr>`).join('');
+
+</script>
+</body></html>
